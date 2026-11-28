@@ -13,6 +13,7 @@ This repository shows **how to let an AI such as Claude or ChatGPT (Codex) opera
 - "Open a.mp4 as the source and b.mp4 as the effect, and delay the effect by 12 frames."
 - "Put the text 'Hello' in the top right from 3 seconds to 5 seconds."
 - "Add a one-second fade-in at the start of the second video and check that it looks right."
+- "Make a 2-second fire on a blue background with AI and add it as an effect." (needs the free AI engine on your PC)
 - "Export to D:\out\final.mp4."
 
 More examples are in [Example requests](examples/conversations.md).
@@ -25,19 +26,23 @@ More examples are in [Example requests](examples/conversations.md).
 
 ## Step 1: Get the editor
 
-1. Download `EffectVideo-1.0.0.zip` from the [Releases page](https://github.com/NexCreDesign/AIEffectVideo_release/releases/latest).
-2. Unzip it to `C:\Tools` (or another folder you will keep). The zip already contains a folder named `EffectVideo-1.0.0`, so you get `C:\Tools\EffectVideo-1.0.0`, the folder this guide uses. There is nothing to install.
-   - In the Windows **Extract All** window, enter only `C:\Tools` as the destination. If the destination ends with `EffectVideo-1.0.0`, you get that folder twice, one inside the other.
+1. Download the latest `EffectVideo-<version>.zip` from the [Releases page](https://github.com/NexCreDesign/AIEffectVideo_release/releases/latest).
+2. Unzip it. Windows **Extract All** makes `EffectVideo-<version>\EffectVideo`. Move the inner `EffectVideo` folder to `C:\Tools` (or another folder you will keep), so you get `C:\Tools\EffectVideo`, the folder this guide uses. There is nothing to install.
+   - To update later, replace that `EffectVideo` folder with the new one. The path stays the same, so the setting below keeps working.
 3. Double-click `effect_video.exe` in that folder to try it once.
    - If a blue "Windows protected your PC" window appears, click **More info**, then **Run anyway**. It appears because the program is not code-signed yet.
 
 The free edition has every feature. Exported videos carry a small "AI Effect Video Free" mark in the corner.
 
-> `EffectVideo-1.0.0-ffmpeg-source.zip` on the same page is the source code of the FFmpeg parts inside the editor, provided for license reasons. You don't need it.
+> `EffectVideo-<version>-ffmpeg-source.zip` on the same page is the source code of the FFmpeg parts inside the editor, provided for license reasons. You don't need it.
 
 ## Step 2: Connect your AI app (Claude Desktop)
 
-* If your Claude Desktop has a tool that can edit files on your PC, you can give it the address https://github.com/NexCreDesign/ai-effect-video-mcp and ask it to do this setup. If it can't, or the setup doesn't work, follow the steps below.
+* **Let an AI do it:** an AI that can edit files on your PC (**Claude Code**, in a terminal or the Code tab of Claude Desktop, **Codex**, or **Work** mode in the ChatGPT desktop app) can make this setting for you. An ordinary Claude Desktop chat cannot edit files. Ask:
+
+  > Add the effectvideo server to the mcpServers in Claude Desktop's settings file claude_desktop_config.json. Set its command to the full path C:\Tools\EffectVideo\effectvideo-mcp.exe. Keep the servers that are already there, and check the JSON is valid after saving.
+
+  The file is outside the AI's working folder, so it asks whether it may edit it; allow it, then go to step 3. If it doesn't work, follow steps 1 and 2 yourself. If the AI already added an `effectvideo` entry, only check it; don't add a second one.
 
 1. Open Claude Desktop and choose **Settings › Developer › Edit Config**. A folder with the file `claude_desktop_config.json` opens.
 2. Open that file in Notepad, put in the following, and save it.
@@ -45,15 +50,15 @@ The free edition has every feature. Exported videos carry a small "AI Effect Vid
    ```json
    {
      "mcpServers": {
-       "ai-effect-video": {
-         "command": "C:\\Tools\\EffectVideo-1.0.0\\effectvideo-mcp.exe"
+       "effectvideo": {
+         "command": "C:\\Tools\\EffectVideo\\effectvideo-mcp.exe"
        }
      }
    }
    ```
 
    - Change the path to where `effectvideo-mcp.exe` really is. In this file every `\` must be written **twice**, as `\\`.
-   - If the file already has `"mcpServers"`, add only the `"ai-effect-video": { ... }` part inside its braces `{ }`, separated by a comma.
+   - If the file already has `"mcpServers"`, add only the `"effectvideo": { ... }` part inside its braces `{ }`, separated by a comma.
 3. **Quit Claude Desktop completely** and start it again. (If it stays in the system tray after closing the window, quit it from the tray icon.)
 
 For other AI apps, see [Connecting other AI apps](examples/other-clients.md).
@@ -70,7 +75,8 @@ If it doesn't work, see [Troubleshooting](docs/troubleshooting.md).
 
 ## Good to know
 
-- **Safety:** the AI is told to ask you before it throws away unsaved work or replaces an existing file.
+- **Safety:** the AI is told to ask you before it throws away unsaved work or replaces an existing file. AI generation on your PC also starts only after you agree to the time and GPU use.
+- **Privacy:** pictures of the screen the AI looks at are sent to that AI service. Don't ask it to look at videos that must stay private.
 - **Undo:** each request to the AI can be undone with one Ctrl+Z. You can also say "undo that".
 - **Only on your PC:** only programs on this PC can connect to the editor. Nothing can connect from the internet.
 - **Turning it off:** switch off **Settings › Allow AI connection (MCP)** in the editor. It is on by default.

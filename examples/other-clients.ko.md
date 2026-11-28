@@ -4,7 +4,7 @@
 
 Claude Desktop 연결 방법은 [처음 안내](../README.ko.md#2단계-ai-프로그램에-연결하기-claude-desktop)에 있습니다. 여기서는 그 밖의 프로그램을 설명합니다.
 
-어느 프로그램이든 알려 줄 것은 하나입니다. **편집기 폴더 안에 있는 `effectvideo-mcp.exe`의 위치**입니다. 아래 예시는 편집기가 `C:\Tools\EffectVideo-1.0.0`에 있다고 가정합니다(`C:\Tools`에 압축을 풀면 이렇게 됩니다). 실제 폴더로 바꿔 쓰세요.
+어느 프로그램이든 알려 줄 것은 하나입니다. **편집기 폴더 안에 있는 `effectvideo-mcp.exe`의 위치**입니다. 아래 예시는 편집기의 `EffectVideo` 폴더가 `C:\Tools`에 있다고(`C:\Tools\EffectVideo`) 가정합니다. 실제 폴더로 바꿔 쓰세요.
 
 ## ChatGPT 데스크톱 앱 (Work 모드)과 Codex
 
@@ -14,8 +14,8 @@ ChatGPT 데스크톱 앱의 **Work** 모드와 Codex(명령줄 프로그램)는 
 2. `config.toml` 파일을 메모장으로 열고, 맨 아래에 다음을 붙여 넣은 뒤 저장합니다.
 
    ```toml
-   [mcp_servers.ai-effect-video]
-   command = 'C:\Tools\EffectVideo-1.0.0\effectvideo-mcp.exe'
+   [mcp_servers.effectvideo]
+   command = 'C:\Tools\EffectVideo\effectvideo-mcp.exe'
    startup_timeout_sec = 30
    tool_timeout_sec = 120
    ```
@@ -35,7 +35,7 @@ ChatGPT 데스크톱 앱의 **Work** 모드와 Codex(명령줄 프로그램)는 
 명령 프롬프트나 터미널에서 한 줄을 실행합니다.
 
 ```
-claude mcp add ai-effect-video -- "C:\Tools\EffectVideo-1.0.0\effectvideo-mcp.exe"
+claude mcp add effectvideo -- "C:\Tools\EffectVideo\effectvideo-mcp.exe"
 ```
 
 ## VS Code
@@ -45,9 +45,9 @@ claude mcp add ai-effect-video -- "C:\Tools\EffectVideo-1.0.0\effectvideo-mcp.ex
 ```json
 {
   "servers": {
-    "ai-effect-video": {
+    "effectvideo": {
       "type": "stdio",
-      "command": "C:\\Tools\\EffectVideo-1.0.0\\effectvideo-mcp.exe"
+      "command": "C:\\Tools\\EffectVideo\\effectvideo-mcp.exe"
     }
   }
 }

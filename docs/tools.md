@@ -2,8 +2,11 @@
 
 # Tools
 
-AI Effect Video 1.0.0, 23 tools. Frames are work frames counted from 0 unless a description says otherwise.
+AI Effect Video 1.1.0, 40 tools. Frames are work frames counted from 0 unless a description says otherwise.
 
+- [`list_windows`](#list_windows)
+- [`select_window`](#select_window)
+- [`new_window`](#new_window)
 - [`get_status`](#get_status)
 - [`get_project`](#get_project)
 - [`get_objects_at`](#get_objects_at)
@@ -11,6 +14,10 @@ AI Effect Video 1.0.0, 23 tools. Frames are work frames counted from 0 unless a 
 - [`measure_text`](#measure_text)
 - [`look_range`](#look_range)
 - [`get_audio`](#get_audio)
+- [`write_subtitles`](#write_subtitles)
+- [`find_effect_content`](#find_effect_content)
+- [`find_cuts`](#find_cuts)
+- [`find_sound`](#find_sound)
 - [`get_clip`](#get_clip)
 - [`frame_at_time`](#frame_at_time)
 - [`list_fonts`](#list_fonts)
@@ -19,14 +26,48 @@ AI Effect Video 1.0.0, 23 tools. Frames are work frames counted from 0 unless a 
 - [`edit_project`](#edit_project)
 - [`history`](#history)
 - [`open_media`](#open_media)
+- [`create_blank_video`](#create_blank_video)
 - [`close_effect`](#close_effect)
 - [`save_project`](#save_project)
 - [`probe_media`](#probe_media)
+- [`check_trial_mark`](#check_trial_mark)
+- [`gen_info`](#gen_info)
+- [`gen_set_files`](#gen_set_files)
+- [`gen_download_plan`](#gen_download_plan)
+- [`install_engine`](#install_engine)
+- [`gen_open_window`](#gen_open_window)
+- [`generate_video`](#generate_video)
+- [`generate_status`](#generate_status)
+- [`cancel_generation`](#cancel_generation)
 - [`playback`](#playback)
 - [`set_view`](#set_view)
 - [`export`](#export)
 - [`export_status`](#export_status)
 - [`cancel_export`](#cancel_export)
+
+## list_windows
+
+Open app windows by their source video: windows (source file name, source_path, project, unsaved_changes, selected; id only when two windows have the same file name), empty_windows (how many have no source) and selected. Show these names to the user to choose a window.
+
+*Read-only.*
+
+No parameters.
+
+## select_window
+
+Send the following calls of this connection to the window with this source video. Give source (file name or full path), or empty: true for a window without a source, or id when list_windows shows the same name twice.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `empty` | boolean |  | Any window without a source video |
+| `id` | integer |  | Window id from list_windows, only when names repeat |
+| `source` | string |  | Source video file name or full path, as list_windows shows it |
+
+## new_window
+
+Open a new empty app window and select it for the following calls of this connection. Only when the user asks for another window; to change the video of a window use open_media.
+
+No parameters.
 
 ## get_status
 
@@ -103,6 +144,55 @@ Make the mixed sound of a stretch of the work video into a 48 kHz stereo WAV fil
 | `overwrite` | boolean |  | Replace an existing file. Only after the user agreed; on file_exists, ask the user first |
 | `path` | string |  | Output file; its folder must exist |
 | `start` | integer or string | yes | Frame from 0, or "mm:ss:ff" |
+
+## write_subtitles
+
+Write subtitle lines to an SRT file and open it as the subtitle (it replaces the open one; offset 0, so each line shows on the work frames you give). To change lines, read them with get_subtitles and write them all again, to the same path with overwrite only after the user agreed. Returns path, cues and replaced (the file of the subtitle it replaced).
+
+*Can overwrite files or drop work: the AI asks the user first.*
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `cues` | array | yes | The lines; their order does not matter |
+| `overwrite` | boolean |  | Replace an existing file. Only after the user agreed; on file_exists, ask the user first |
+| `path` | string | yes | The .srt file; its folder must exist |
+
+## find_effect_content
+
+Where an effect video shows something: the box of the pixels that are not its background (blue screen as the export keys it, black, or another single colour), in effect video pixels, for frames spread evenly over the work frames [start, end). Returns bounds (everything that is not background, all frames together), core (where the middle 90% of it is, without thin rays or sparks reaching out; all frames together), frames (each with work frame, effect_frame, bounds, core and coverage_percent; bounds null = only background, effect_frame null = no effect on that work frame) and background. Use bounds or core for add_object: the object's size and effect_position.
+
+*Read-only.*
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `background` | string: `auto`, `blue`, `black`, `plain` |  | Default auto: from the edges of the first frame - blue screen, black, or plain (any one colour, e.g. sky blue); fails with no_background when the edges are not one colour |
+| `count` | integer |  | How many frames to check, default 8, at most 32 |
+| `effect` | integer | yes | Effect id |
+| `end` | any | yes | First frame after the range: a frame number or "mm:ss:ff" |
+| `start` | integer or string | yes | Frame from 0, or "mm:ss:ff" |
+
+## find_cuts
+
+Find the shot changes (hard cuts) in the work video [start, end), in the source before composing: returns cuts (the first frame of each new shot, with score 0-255, about 20 is the least counted), joins (edges between joined sources inside the range) and scanned_end. Motion and one-frame flashes are not counted; slow fades and dissolves are not found. It decodes every frame and stops after 50 seconds (timed_out, scanned_end): call it again from scanned_end.
+
+*Read-only.*
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `end` | any | yes | First frame after the range: a frame number or "mm:ss:ff" |
+| `start` | integer or string | yes | Frame from 0, or "mm:ss:ff" |
+
+## find_sound
+
+Measure the mixed sound of the work video [start, end) on every frame, as it will be exported, and return sounds (stretches louder than threshold_db, pauses under 0.25 s joined, each with start, end exclusive, peak_db and max_rms_db), silences (the stretches between them) and onsets (frames where the sound suddenly gets louder by 9 dB or more: beats, hits, starts of words, with rise_db and level_db). Up to 200 of each (truncated). It cannot tell speech from music. Fails with no_audio when there is no sound at all.
+
+*Read-only.*
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `end` | any | yes | First frame after the range: a frame number or "mm:ss:ff" |
+| `start` | integer or string | yes | Frame from 0, or "mm:ss:ff" |
+| `threshold_db` | number |  | Loudness of one frame (RMS, dBFS) above which it counts as sound, default -45. Higher (e.g. -30) to skip quiet background |
 
 ## get_clip
 
@@ -202,6 +292,19 @@ Open a file on this PC by path. source and project replace the current work. sou
 | `path` | string | yes |  |
 | `relink` | object |  | project only: old path to new path, for files that moved |
 
+## create_blank_video
+
+Make a silent H.264 mp4 of one colour at a new path and open it: as the source when none is open, otherwise appended after the last source (same as open_media source_append, one undo step). Use it to start without any video. Defaults: 1920x1080 (or the size of the first source, which is required when one is open), 24 fps, 30 seconds, blue screen. Fails with file_exists for an existing path: it never overwrites, so choose another name. Waits until the file is made; a long video may time out, then check get_status (making_blank_video) and get_project.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `color` | string: `blue`, `black`, `white` |  |  |
+| `fps` | number: `23.976`, `24`, `25`, `29.97`, `30`, `50`, `59.94`, `60` |  |  |
+| `height` | integer |  | Even, 64 to 2160 (3840 for portrait) |
+| `path` | string | yes | New .mp4 file; the folder must exist |
+| `seconds` | integer |  | 1 to 3600 |
+| `width` | integer |  | Even, 64 to 3840 |
+
 ## close_effect
 
 Close an effect video. Objects stay and show the source until they get another effect. Cannot be undone.
@@ -232,6 +335,102 @@ Read a video file's size, frame rate, frame count and audio without opening it.
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `path` | string | yes |  |
+
+## check_trial_mark
+
+Check whether a video file was exported with this app's trial: its hidden mark (survives re-encoding,              resizing and cutting out a part) and its file information. Returns `trial` (true when either is found),              `hidden` (found / unclear / not_found), the hidden mark `score` (about 0 without the mark, 6 or more = found)              and `metadata`. Takes a few seconds.
+
+*Read-only.*
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `path` | string | yes |  |
+
+## gen_info
+
+AI video generation: the installed engine and its state (starts it when off; call again after a few seconds), its models with their inputs and parameter ranges (ai_guide: true = notes for you; read one with guide: model id, which returns only that), the file check of the selected model, whether a source is open, the current frame and the generation queue.
+
+*Read-only.*
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `guide` | string |  |  |
+
+## gen_set_files
+
+Set the folder the user downloaded a model into (the official folder with model_index.json, or its parent). The app finds the model's files there and checks them; read the check with gen_info.              source: one of the model's file_sources (e.g. make the fp8 file from the official files, or use an fp8 file              the user prepared); each option's help says what to download, the disk and the time — tell the user before choosing.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `folder` | string | yes |  |
+| `key` | string |  |  |
+| `model` | string | yes |  |
+| `source` | string |  |  |
+
+## gen_download_plan
+
+What to download for a model, from its official Hugging Face repositories (pinned revisions), and where to put it. The app and engine download nothing: you download with the user's yes, as the user would. Two steps: without confirm it returns a summary only (download size, free disk, time, GPU memory, license, lighter models): tell the user and ask. After the user agreed, call again with confirm true and total_gb as the summary gave it: then it returns the files, each with its address, the folder for each key, the files already in the app's shared folder (skipped) and a PowerShell script that downloads with resume and checks the SHA-256. folder: where to put the models (default: a folder in the user's home); include_optional also gets optional entries such as the pose model.
+
+*Read-only.*
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `confirm` | boolean |  |  |
+| `folder` | string |  |  |
+| `include_optional` | boolean |  |  |
+| `model` | string | yes |  |
+| `source` | string |  |  |
+| `total_gb` | number |  |  |
+
+## install_engine
+
+Install the generation engine (or its update) from the app's engine list, as the user's [Install] button does. Without confirm it returns the download and disk only: tell the user and ask. With confirm true (after the user agreed) it starts and opens the engines window so the user sees the progress; gen_info tells when the engine is ready.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `confirm` | boolean |  |  |
+
+## gen_open_window
+
+Open an app window for the user: engines (install, update or remove the generation engine; the user presses the buttons) generate (the AI video generation window) or speech (the AI speech generation window, models with output audio).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `window` | string: `engines`, `generate`, `speech` | yes |  |
+
+## generate_video
+
+Queue an AI video generation and return at once (the job runs in the background, one at a time). params: values by parameter id from gen_info (missing ones take the model's defaults; prompt, seconds, size, quality, seed ...). image: "current_frame" or a picture file path, for models that take a picture. inputs: input id -> "source" (the source video from the current frame) or a file path. target: effect (default with a source), append_source or file. output: an mp4 path (a wav path for a model with output audio, whose effect target is an effect audio track) that does not exist yet (default: a new name next to the source). confirm must be true, set only after the user agreed. show_window also opens the generation window. loras: .safetensors files made for this model with a strength; for Wan 2.2 A14B a file whose name says high or low goes to that expert, other files to both.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `confirm` | boolean | yes |  |
+| `image` | string |  |  |
+| `inputs` | object |  |  |
+| `loras` | array |  |  |
+| `model` | string | yes |  |
+| `output` | string |  |  |
+| `params` | object |  |  |
+| `show_window` | boolean |  |  |
+| `target` | string: `effect`, `append_source`, `file` |  |  |
+
+## generate_status
+
+State of a generation (id from generate_video; without id the running or last finished one): waiting or paused with its place in the queue, running with stage, progress and remaining_seconds, failed with the message, or done with the file path, the settings it used and 4 preview images.
+
+*Read-only.*
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `id` | integer |  |  |
+
+## cancel_generation
+
+Remove a generation from the queue; a running one is stopped. Files already made stay.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `id` | integer | yes |  |
 
 ## playback
 
@@ -293,15 +492,22 @@ A failed call returns `code: message` as text with `isError`. Codes the app can 
 - `conflict`: the project changed since base_revision; read it again with get_project
 - `connection_lost`
 - `encoder_unavailable`: no H.264 encoder on this PC
+- `engine_failed`
+- `engine_not_installed`
+- `engine_starting`: the generation engine is starting; try again in a few seconds
 - `export_failed`
 - `failed`
 - `file_exists`
 - `file_not_found`
 - `first_source`: the first source cannot be moved and nothing can move before it
+- `folder_not_found`: the folder of path does not exist
 - `internal`: the request was dropped
+- `invalid_params`
 - `invalid_shape`: a polygon needs at least 3 distinct points and some area
 - `missing_media`
+- `needs_confirmation`
 - `no_audio`: there is no sound: no source has audio or it is switched off, and there is no effect audio
+- `no_background`: the edges of the effect video are not one colour; pass background blue, black or plain, or look at it
 - `no_effect`: no effect video is open
 - `no_effect_frame`
 - `no_event`
@@ -315,11 +521,17 @@ A failed call returns `code: message` as text with `isError`. Codes the app can 
 - `not_active`
 - `not_connected`
 - `not_exporting`: no export is running
+- `not_found`
 - `nothing_to_do`: there is no step to do that with
+- `nothing_to_download`
 - `open_failed`
 - `out_of_range`: a polygon point is outside the video
 - `path_required`: the project has no file yet; give a path
+- `queue_full`: the queue is full
 - `render_failed`
+- `size_mismatch`
+- `subtitle_locked`: the user locked the subtitle; ask the user to unlock it (lock icon on the subtitle track)
 - `timeout`: the app did not answer in time; a dialog may be open in it. The request was cancelled and did not run
+- `unknown_model`
 - `unknown_tool`
 - `unsaved_changes`: the project has unsaved changes; save_project, or pass discard_changes if the user agreed

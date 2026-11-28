@@ -4,7 +4,7 @@
 
 Claude Desktop is covered in the [main guide](../README.md#step-2-connect-your-ai-app-claude-desktop). This page covers the others.
 
-Every app needs one thing: **where `effectvideo-mcp.exe` is, inside the editor folder**. The examples assume the editor is in `C:\Tools\EffectVideo-1.0.0`, which is what you get by unzipping to `C:\Tools`. Use your own folder.
+Every app needs one thing: **where `effectvideo-mcp.exe` is, inside the editor folder**. The examples assume the editor's `EffectVideo` folder is in `C:\Tools` (`C:\Tools\EffectVideo`). Use your own folder.
 
 ## ChatGPT desktop app (Work mode) and Codex
 
@@ -14,8 +14,8 @@ Every app needs one thing: **where `effectvideo-mcp.exe` is, inside the editor f
 2. Open `config.toml` in Notepad, paste the following at the end, and save.
 
    ```toml
-   [mcp_servers.ai-effect-video]
-   command = 'C:\Tools\EffectVideo-1.0.0\effectvideo-mcp.exe'
+   [mcp_servers.effectvideo]
+   command = 'C:\Tools\EffectVideo\effectvideo-mcp.exe'
    startup_timeout_sec = 30
    tool_timeout_sec = 120
    ```
@@ -35,7 +35,7 @@ Good to know:
 Run one line in Command Prompt or a terminal:
 
 ```
-claude mcp add ai-effect-video -- "C:\Tools\EffectVideo-1.0.0\effectvideo-mcp.exe"
+claude mcp add effectvideo -- "C:\Tools\EffectVideo\effectvideo-mcp.exe"
 ```
 
 ## VS Code
@@ -45,9 +45,9 @@ In the folder you work in, create a `.vscode` folder and in it a file `mcp.json`
 ```json
 {
   "servers": {
-    "ai-effect-video": {
+    "effectvideo": {
       "type": "stdio",
-      "command": "C:\\Tools\\EffectVideo-1.0.0\\effectvideo-mcp.exe"
+      "command": "C:\\Tools\\EffectVideo\\effectvideo-mcp.exe"
     }
   }
 }

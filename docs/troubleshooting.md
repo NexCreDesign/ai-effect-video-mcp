@@ -12,9 +12,10 @@
 If the AI says "there is no such tool" or "I can't access AI Effect Video", the connection settings were not picked up.
 
 1. After changing the settings, did you **quit the AI app completely** and start it again? If it stays in the system tray, it does not reread its settings.
-2. Does the path in the settings match where `effectvideo-mcp.exe` really is? If you moved the folder, change the path too. If you unzipped into a folder already named `EffectVideo-1.0.0`, the program may be one level deeper: `...\EffectVideo-1.0.0\EffectVideo-1.0.0\`.
+2. Does the path in the settings match where `effectvideo-mcp.exe` really is? If you moved the folder, change the path too. The program is in the `EffectVideo` folder inside what you unzipped (`...\EffectVideo-<version>\EffectVideo\` if you did not move it).
 3. In Claude Desktop and VS Code settings (JSON), is every `\` written twice, as `\\`?
 4. With ChatGPT, are you in **Work** mode of the desktop app? **Chat** mode and the website can't use it.
+5. Is **Settings › Allow AI connection (MCP)** on in the editor? And is only one copy of the editor running? A second copy does not accept the AI connection.
 
 ## The AI reports an error
 
@@ -31,12 +32,17 @@ If the AI mentions one of these words, do the following.
 | `missing_media` | A video used by the project has been moved | Tell the AI where the file is now |
 | `no_source` | No video is open yet | Tell the AI which video to open first |
 | `clip_too_long` | Making the check file took too long | Ask for shorter stretches, or ask for an export instead |
+| `choose_window` | Several editor windows are open | Tell the AI which window to use, by its video's file name |
+| `window_closed` | The window the AI was working in was closed | Tell the AI which window to use now |
+| `subtitle_locked` | The subtitles are locked | Click the lock icon next to "Subtitles" on the timeline to unlock them, then ask again |
 
 Other errors are listed in the [tool reference](tools.md#error-codes).
 
 ## It conflicts with another program (advanced)
 
 The editor talks to the AI on port 9877, inside this PC. If another program already uses that number, the connection fails. Set another number with the environment variable `EFFECTVIDEO_MCP_PORT`, the same for the editor and the AI app's settings. See [Connecting other AI apps](../examples/other-clients.md#advanced-environment-variables).
+
+The editor also uses the port number + 100 (9977 by default) so that starting it again brings the open window to the front. If that number is taken, set another with `EFFECTVIDEO_CONTROL_PORT`.
 
 ## Log file
 
