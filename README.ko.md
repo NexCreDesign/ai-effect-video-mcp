@@ -40,7 +40,7 @@
 
 * **AI에게 맡기기:** PC의 파일을 고칠 수 있는 AI(**Claude Code** — 터미널 또는 Claude Desktop의 Code 탭, **Codex**, ChatGPT 데스크톱 앱의 **Work** 모드)에게 이 설정을 부탁할 수 있습니다. Claude Desktop의 보통 대화는 파일을 고칠 수 없습니다. 이렇게 요청하세요:
 
-  > Claude Desktop 설정 파일 claude_desktop_config.json의 mcpServers에 effectvideo 서버를 추가해 줘. command는 전체 경로 C:\Tools\EffectVideo\effectvideo-mcp.exe로 해 줘. 이미 있는 서버는 그대로 두고, 저장한 뒤 JSON이 올바른지 확인해 줘.
+  > Claude Desktop 설정 파일 claude_desktop_config.json의 mcpServers에 effectvideo 서버를 추가해 줘. command는 전체 경로 C:\Tools\EffectVideo\effectvideo-mcp.exe로 해 줘. 설정 파일은 %LOCALAPPDATA%\Claude-Data\claude_*(새 버전), %APPDATA%\Claude, %LOCALAPPDATA%\Packages\Claude_*\LocalCache\Roaming\Claude(Microsoft Store판) 중에 있을 수 있으니 있는 것을 모두 고쳐 줘. 이미 있는 서버는 그대로 두고, 저장한 뒤 JSON이 올바른지 확인해 줘.
 
   설정 파일은 AI의 작업 폴더 밖에 있어 고쳐도 되는지 물어봅니다. 허락한 뒤 3번으로 가세요. 잘 안 되면 아래 1~2번을 직접 하세요. AI가 이미 `effectvideo` 줄을 넣었다면 맞는지만 확인하고, 두 번 넣지 마세요.
 
@@ -58,6 +58,7 @@
    ```
 
    - 경로는 `effectvideo-mcp.exe`가 실제로 있는 곳으로 바꾸세요. 이 파일 안에서는 `\`를 `\\`처럼 **두 번** 써야 합니다.
+   - 편집기 폴더 안의 `effectvideo-mcp.exe`를 가리키세요. 이 파일만 다른 곳에 복사하면 옆의 `.dll` 파일이 없어 실행되지 않습니다.
    - 파일에 이미 `"mcpServers"`가 있다면, 그 중괄호 `{ }` 안에 `"effectvideo": { ... }` 부분만 쉼표로 이어 붙입니다.
 3. Claude Desktop을 **완전히 종료했다가** 다시 실행합니다. (창을 닫아도 트레이에 남아 있으면 트레이 아이콘에서 종료하세요.)
 

@@ -14,6 +14,8 @@ AI가 "그런 도구가 없다", "AI Effect Video에 접근할 수 없다"고 �
 1. 설정을 바꾼 뒤 AI 프로그램을 **완전히 종료했다가** 다시 실행했는지 확인하세요. 트레이에 남아 있으면 설정을 다시 읽지 않습니다.
 2. 설정 파일의 경로가 실제 `effectvideo-mcp.exe` 위치와 같은지 확인하세요. 폴더를 옮겼다면 경로도 고쳐야 합니다. 프로그램은 압축을 푼 곳 안의 `EffectVideo` 폴더에 있습니다(옮기지 않았다면 `...\EffectVideo-<버전>\EffectVideo\`).
 3. Claude Desktop·VS Code 설정(JSON)에서는 `\`를 `\\`로 두 번 썼는지 확인하세요.
+   - Claude Desktop이 실제로 읽는 파일을 고쳤는지 확인하세요. **설정 › 개발자 › 구성 편집**으로 여는 파일입니다. 새 버전은 `%LOCALAPPDATA%\Claude-Data\claude_...`, 예전 버전은 `%APPDATA%\Claude`, Microsoft Store판은 `%LOCALAPPDATA%\Packages\Claude_...\LocalCache\Roaming\Claude`에 있습니다. AI가 설정했다면 다른 곳의 파일을 고쳤을 수 있습니다.
+   - Claude Desktop이 커넥터를 **시작할 수 없다**고 하면 `effectvideo-mcp.exe`가 `.dll` 파일들과 함께 편집기 폴더에 그대로 있는지 확인하세요. 이 파일만 다른 곳에 복사하면 바로 꺼집니다(로그에 `swscale-10.dll` 같은 파일이 없다고 나옵니다). Claude Desktop의 로그는 `%LOCALAPPDATA%\Claude\logs\mcp-server-effectvideo.log`(예전 버전은 설정 파일 옆의 `logs` 폴더)에 있습니다.
 4. ChatGPT라면 데스크톱 앱의 **Work** 모드인지 확인하세요. **Chat** 모드와 웹사이트에서는 쓸 수 없습니다.
 5. 편집기의 **설정 › AI 연결 허용 (MCP)** 이 켜져 있는지, 편집기가 하나만 실행되어 있는지 확인하세요. 두 번째로 실행한 편집기는 AI 연결을 받지 않습니다.
 

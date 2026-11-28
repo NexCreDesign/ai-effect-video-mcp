@@ -40,7 +40,7 @@ The free edition has every feature. Exported videos carry a small "AI Effect Vid
 
 * **Let an AI do it:** an AI that can edit files on your PC (**Claude Code**, in a terminal or the Code tab of Claude Desktop, **Codex**, or **Work** mode in the ChatGPT desktop app) can make this setting for you. An ordinary Claude Desktop chat cannot edit files. Ask:
 
-  > Add the effectvideo server to the mcpServers in Claude Desktop's settings file claude_desktop_config.json. Set its command to the full path C:\Tools\EffectVideo\effectvideo-mcp.exe. Keep the servers that are already there, and check the JSON is valid after saving.
+  > Add the effectvideo server to the mcpServers in Claude Desktop's settings file claude_desktop_config.json. Set its command to the full path C:\Tools\EffectVideo\effectvideo-mcp.exe. The file can be in %LOCALAPPDATA%\Claude-Data\claude_* (newer versions), %APPDATA%\Claude, or %LOCALAPPDATA%\Packages\Claude_*\LocalCache\Roaming\Claude (Microsoft Store version): change every one of them that exists. Keep the servers that are already there, and check the JSON is valid after saving.
 
   The file is outside the AI's working folder, so it asks whether it may edit it; allow it, then go to step 3. If it doesn't work, follow steps 1 and 2 yourself. If the AI already added an `effectvideo` entry, only check it; don't add a second one.
 
@@ -58,6 +58,7 @@ The free edition has every feature. Exported videos carry a small "AI Effect Vid
    ```
 
    - Change the path to where `effectvideo-mcp.exe` really is. In this file every `\` must be written **twice**, as `\\`.
+   - Point to `effectvideo-mcp.exe` in the editor's folder. Don't copy it elsewhere on its own: it needs the `.dll` files next to it.
    - If the file already has `"mcpServers"`, add only the `"effectvideo": { ... }` part inside its braces `{ }`, separated by a comma.
 3. **Quit Claude Desktop completely** and start it again. (If it stays in the system tray after closing the window, quit it from the tray icon.)
 

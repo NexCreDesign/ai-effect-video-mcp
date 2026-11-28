@@ -14,6 +14,8 @@ If the AI says "there is no such tool" or "I can't access AI Effect Video", the 
 1. After changing the settings, did you **quit the AI app completely** and start it again? If it stays in the system tray, it does not reread its settings.
 2. Does the path in the settings match where `effectvideo-mcp.exe` really is? If you moved the folder, change the path too. The program is in the `EffectVideo` folder inside what you unzipped (`...\EffectVideo-<version>\EffectVideo\` if you did not move it).
 3. In Claude Desktop and VS Code settings (JSON), is every `\` written twice, as `\\`?
+   - Did you change the file Claude Desktop really reads? Open it with **Settings › Developer › Edit Config**. Newer versions keep it in `%LOCALAPPDATA%\Claude-Data\claude_...`, older ones in `%APPDATA%\Claude`, and the Microsoft Store version in `%LOCALAPPDATA%\Packages\Claude_...\LocalCache\Roaming\Claude`. If an AI made the setting, it may have changed another copy.
+   - If Claude Desktop says the connector **could not start**, check that `effectvideo-mcp.exe` is still in the editor's folder with the `.dll` files. Copied somewhere else on its own, it closes at once (its log mentions a missing file such as `swscale-10.dll`). Claude Desktop keeps that log in `%LOCALAPPDATA%\Claude\logs\mcp-server-effectvideo.log` (older versions: the `logs` folder next to its settings file).
 4. With ChatGPT, are you in **Work** mode of the desktop app? **Chat** mode and the website can't use it.
 5. Is **Settings › Allow AI connection (MCP)** on in the editor? And is only one copy of the editor running? A second copy does not accept the AI connection.
 
