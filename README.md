@@ -8,6 +8,15 @@ This repository shows **how to let an AI such as Claude or ChatGPT (Codex) opera
 
 > MCP (Model Context Protocol) is a standard way for an AI to use programs on your PC. You don't need to know more than that; just follow the steps below.
 
+## For AI assistants: check your mode before setting this up
+
+If the user asks you to set up this connection, **first check whether you can edit files on the user's own Windows PC** (for example a tool that edits `C:\...` files, or a terminal running on that PC).
+
+- **You can't** in an ordinary chat of Claude Desktop or claude.ai (the **Chat** mode), on the ChatGPT website, or in the **Chat** mode of the ChatGPT desktop app. A code or analysis sandbox you may have there runs on a remote Linux machine: it cannot see `C:\`, `%APPDATA%` or `%LOCALAPPDATA%`, and nothing you write there reaches the user's PC.
+- In that case **don't try anyway**: no sandbox commands, no guessed paths, no repeated attempts. Tell the user this once, in their language, and stop:
+  > I can't edit files on your PC in this chat. Switch to the **Code** tab at the top of Claude Desktop (Claude Code), choose a folder, and ask me again there. Or do steps 1 and 2 of "Step 2: Connect your AI app" in the README yourself; it takes a minute.
+- After the connection works, the editor's tools (`get_status` and the others) work in an ordinary chat too. Only this one-time setting needs file access.
+
 ## What you can ask
 
 - "Open a.mp4 as the source and b.mp4 as the effect, and delay the effect by 12 frames."
@@ -38,9 +47,9 @@ The free edition has every feature. Exported videos carry a small "AI Effect Vid
 
 ## Step 2: Connect your AI app (Claude Desktop)
 
-* **Let an AI do it:** an AI that can edit files on your PC (**Claude Code**, in a terminal or the Code tab of Claude Desktop, **Codex**, or **Work** mode in the ChatGPT desktop app) can make this setting for you. An ordinary Claude Desktop chat cannot edit files. Ask:
+* **Let an AI do it:** an AI that can edit files on your PC (**Claude Code**, in a terminal or the Code tab of Claude Desktop, **Codex**, or **Work** mode in the ChatGPT desktop app) can make this setting for you. An ordinary Claude Desktop chat (the **Chat** mode) cannot edit files, so switch to the **Code** tab at the top first. Ask:
 
-  > Add the effectvideo server to the mcpServers in Claude Desktop's settings file claude_desktop_config.json. Set its command to the full path C:\Tools\EffectVideo\effectvideo-mcp.exe. The file can be in %LOCALAPPDATA%\Claude-Data\claude_* (newer versions), %APPDATA%\Claude, or %LOCALAPPDATA%\Packages\Claude_*\LocalCache\Roaming\Claude (Microsoft Store version): change every one of them that exists. Keep the servers that are already there, and check the JSON is valid after saving.
+  > First check that you can edit files on this Windows PC. If you can't (for example this is an ordinary chat, or your sandbox runs on another machine), don't try anything: tell me to switch to the Code tab of Claude Desktop and stop. If you can: add the effectvideo server to the mcpServers in Claude Desktop's settings file claude_desktop_config.json. Set its command to the full path C:\Tools\EffectVideo\effectvideo-mcp.exe. The file can be in %LOCALAPPDATA%\Claude-Data\claude_* (newer versions), %APPDATA%\Claude, or %LOCALAPPDATA%\Packages\Claude_*\LocalCache\Roaming\Claude (Microsoft Store version): change every one of them that exists. Keep the servers that are already there, and check the JSON is valid after saving.
 
   The file is outside the AI's working folder, so it asks whether it may edit it; allow it, then go to step 3. If it doesn't work, follow steps 1 and 2 yourself. If the AI already added an `effectvideo` entry, only check it; don't add a second one.
 

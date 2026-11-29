@@ -7,6 +7,15 @@
 - **A blue "Windows protected your PC" window appears.** The program is not code-signed yet. Click **More info**, then **Run anyway**.
 - **It closes at once or shows a DLL error.** Make sure all files from the zip are in the same folder. Moving `effect_video.exe` alone does not work, and neither does running it from inside the zip without unzipping.
 
+## The AI can't make the setting for you
+
+If you asked the AI to add the setting and it keeps failing (path errors, "file not found", commands that run on Linux), you are probably in an ordinary chat (the **Chat** mode). A chat can't edit files on your PC; any code it runs is on another machine.
+
+- In Claude Desktop, choose the **Code** tab at the top, pick a folder, and ask again there.
+- Or make the setting yourself: steps 1 and 2 of Step 2 in the [README](../README.md#step-2-connect-your-ai-app-claude-desktop).
+
+Once connected, an ordinary chat can use the editor normally.
+
 ## The AI doesn't know about the editor
 
 If the AI says "there is no such tool" or "I can't access AI Effect Video", the connection settings were not picked up.

@@ -8,6 +8,15 @@
 
 > MCP(Model Context Protocol)는 AI가 내 PC의 프로그램을 쓸 수 있게 해 주는 표준 연결 방식입니다. 몰라도 아래 순서대로 따라 하면 됩니다.
 
+## AI에게: 설정하기 전에 지금 모드를 확인하세요
+
+사용자가 이 연결 설정을 부탁하면 **먼저 사용자의 Windows PC에 있는 파일을 고칠 수 있는지 확인하세요** (예: `C:\...` 파일을 고치는 도구, 그 PC에서 도는 터미널).
+
+- Claude Desktop이나 claude.ai의 보통 대화(**Chat** 모드), ChatGPT 웹사이트, ChatGPT 데스크톱 앱의 **Chat** 모드에서는 **할 수 없습니다.** 그곳에 코드 실행·분석 환경이 있어도 원격 Linux 컴퓨터에서 돌아서 `C:\`, `%APPDATA%`, `%LOCALAPPDATA%`를 볼 수 없고, 거기서 쓴 파일은 사용자 PC에 가지 않습니다.
+- 그럴 때는 **시도하지 마세요.** 코드 실행 환경의 명령, 추측한 경로, 되풀이 시도 모두 하지 않습니다. 사용자의 언어로 아래 내용을 한 번 말하고 멈추세요:
+  > 이 대화에서는 PC의 파일을 고칠 수 없어요. Claude Desktop 위쪽의 **Code** 탭(Claude Code)으로 바꾸고 폴더를 고른 뒤 거기서 다시 부탁해 주세요. 아니면 README의 "2단계: AI 프로그램에 연결하기" 1~2번을 직접 하셔도 됩니다(1분이면 됩니다).
+- 연결이 끝난 뒤에는 편집기 도구(`get_status` 등)를 보통 대화에서도 쓸 수 있습니다. 파일을 고쳐야 하는 것은 처음 한 번의 설정뿐입니다.
+
 ## 이런 부탁을 할 수 있습니다
 
 - "a.mp4를 원본으로, b.mp4를 이펙트로 열고 이펙트를 12프레임 늦춰 줘"
@@ -38,9 +47,9 @@
 
 ## 2단계: AI 프로그램에 연결하기 (Claude Desktop)
 
-* **AI에게 맡기기:** PC의 파일을 고칠 수 있는 AI(**Claude Code** — 터미널 또는 Claude Desktop의 Code 탭, **Codex**, ChatGPT 데스크톱 앱의 **Work** 모드)에게 이 설정을 부탁할 수 있습니다. Claude Desktop의 보통 대화는 파일을 고칠 수 없습니다. 이렇게 요청하세요:
+* **AI에게 맡기기:** PC의 파일을 고칠 수 있는 AI(**Claude Code** — 터미널 또는 Claude Desktop의 Code 탭, **Codex**, ChatGPT 데스크톱 앱의 **Work** 모드)에게 이 설정을 부탁할 수 있습니다. Claude Desktop의 보통 대화(**Chat** 모드)는 파일을 고칠 수 없으니 먼저 위쪽의 **Code** 탭으로 바꾸세요. 이렇게 요청하세요:
 
-  > Claude Desktop 설정 파일 claude_desktop_config.json의 mcpServers에 effectvideo 서버를 추가해 줘. command는 전체 경로 C:\Tools\EffectVideo\effectvideo-mcp.exe로 해 줘. 설정 파일은 %LOCALAPPDATA%\Claude-Data\claude_*(새 버전), %APPDATA%\Claude, %LOCALAPPDATA%\Packages\Claude_*\LocalCache\Roaming\Claude(Microsoft Store판) 중에 있을 수 있으니 있는 것을 모두 고쳐 줘. 이미 있는 서버는 그대로 두고, 저장한 뒤 JSON이 올바른지 확인해 줘.
+  > 먼저 이 Windows PC의 파일을 고칠 수 있는지 확인해 줘. 고칠 수 없으면(보통 대화이거나 코드 실행 환경이 다른 컴퓨터에 있으면) 아무것도 시도하지 말고, Claude Desktop의 Code 탭으로 바꾸라고 알려 준 뒤 멈춰 줘. 고칠 수 있으면: Claude Desktop 설정 파일 claude_desktop_config.json의 mcpServers에 effectvideo 서버를 추가해 줘. command는 전체 경로 C:\Tools\EffectVideo\effectvideo-mcp.exe로 해 줘. 설정 파일은 %LOCALAPPDATA%\Claude-Data\claude_*(새 버전), %APPDATA%\Claude, %LOCALAPPDATA%\Packages\Claude_*\LocalCache\Roaming\Claude(Microsoft Store판) 중에 있을 수 있으니 있는 것을 모두 고쳐 줘. 이미 있는 서버는 그대로 두고, 저장한 뒤 JSON이 올바른지 확인해 줘.
 
   설정 파일은 AI의 작업 폴더 밖에 있어 고쳐도 되는지 물어봅니다. 허락한 뒤 3번으로 가세요. 잘 안 되면 아래 1~2번을 직접 하세요. AI가 이미 `effectvideo` 줄을 넣었다면 맞는지만 확인하고, 두 번 넣지 마세요.
 
